@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنك الأسئلة والامتحانات — Ghaith Waseem Zomat</title>
+<style>
+:root{--bg:#f6f7fb;--sf:#fff;--sf2:#f0f2f8;--tx:#1a1d29;--mt:#5b6178;--bd:#e2e6f0;--p:#3b5bdb;--ph:#2f4bc4;--ps:#e8ecfb;--ok:#2b8a3e;--oks:#e6f5ea;--no:#c92a2a;--nos:#fbeaea;--wr:#b8860b;--sh:0 2px 8px rgba(26,29,41,.06);--r:12px;--rs:8px}
+[data-theme="dark"]{--bg:#0f1117;--sf:#171a23;--sf2:#1f2330;--tx:#e8eaf1;--mt:#9aa1b5;--bd:#2a2f3d;--p:#5c7cfa;--ph:#748ffc;--ps:#1e2540;--ok:#51cf66;--oks:#1a2e21;--no:#ff6b6b;--nos:#2e1a1a;--wr:#fcc419}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;transition:background .3s,color .3s}
+.topbar{background:var(--sf);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:100}
+.tb-in{max-width:1100px;margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem;color:var(--tx);cursor:pointer}
+.bm{background:var(--p);color:#fff;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.nav{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.nav button{background:transparent;border:none;padding:.45rem .85rem;border-radius:var(--rs);color:var(--mt);font-weight:600;font-size:.92rem;cursor:pointer;font-family:inherit}
+.nav button:hover,.nav button.on{background:var(--ps);color:var(--p)}
+.tbtn{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);width:38px;height:38px;cursor:pointer;display:grid;place-items:center;font-size:1rem}
+.app{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:2rem 1.25rem 3rem}
+.hero{background:linear-gradient(135deg,var(--p) 0%,#5c7cfa 100%);color:#fff;border-radius:var(--r);padding:2.5rem 2rem;margin-bottom:2rem}
+.hero h1{font-size:2rem;margin-bottom:.5rem}
+.hero p{opacity:.92;font-size:1.05rem;max-width:700px}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:.35rem .8rem;border-radius:999px;font-size:.85rem;font-weight:600}
+.stitle{font-size:1.3rem;font-weight:700;margin:2rem 0 1rem;display:flex;align-items:center;gap:.5rem}
+.stitle:before{content:'';width:4px;height:22px;background:var(--p);border-radius:2px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.scard{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.25rem;text-align:center}
+.sval{font-size:1.8rem;font-weight:800;color:var(--p)}
+.slbl{color:var(--mt);font-size:.88rem;margin-top:.25rem}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.ucard{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.25rem;cursor:pointer;transition:transform .2s,border-color .2s}
+.ucard:hover{transform:translateY(-3px);border-color:var(--p)}
+.uhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.unum{background:var(--ps);color:var(--p);font-weight:800;font-size:.78rem;padding:.2rem .6rem;border-radius:999px}
+.ucnt{color:var(--mt);font-size:.82rem;font-weight:600}
+.utit{font-size:1.08rem;font-weight:700;line-height:1.35}
+.ubar{margin-top:.5rem;height:6px;background:var(--sf2);border-radius:999px;overflow:hidden}
+.ubar i{display:block;height:100%;background:var(--p);border-radius:999px}
+.ecard{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem}
+.ecard h3{font-size:1.15rem;margin-bottom:.25rem}
+.ecard p{color:var(--mt);font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem 1.3rem;border-radius:var(--rs);font-weight:600;font-size:.92rem;cursor:pointer;border:1px solid transparent;font-family:inherit}
+.bp{background:var(--p);color:#fff}.bp:hover{background:var(--ph)}
+.bs{background:var(--sf2);color:var(--tx);border-color:var(--bd)}
+.bok{background:var(--ok);color:#fff}
+.bd2{background:var(--no);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.uheader{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+.uheader h2{font-size:1.4rem}
+.pwrap{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:.9rem 1.2rem;margin-bottom:1.25rem}
+.ptop{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mt);margin-bottom:.5rem;font-weight:600}
+.pbar{height:8px;background:var(--sf2);border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--p);border-radius:999px}
+.qcard{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem}
+.qmeta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.qb{font-size:.72rem;font-weight:700;padding:.22rem .6rem;border-radius:999px}
+.qb.o{background:var(--ps);color:var(--p)}
+.qb.s{background:var(--oks);color:var(--ok)}
+.qb.e{background:#fff4e0;color:var(--wr)}
+.qb.h{background:var(--nos);color:var(--no)}
+.qb.c{background:var(--sf2);color:var(--mt)}
+.qtext{font-size:1.15rem;font-weight:600;line-height:1.55;margin-bottom:1.25rem;direction:ltr;text-align:left}
+.opts{display:flex;flex-direction:column;gap:.65rem;direction:ltr;text-align:left}
+.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.85rem 1rem;border:2px solid var(--bd);border-radius:var(--rs);cursor:pointer;background:var(--sf);text-align:left;font-family:inherit;font-size:.98rem;color:var(--tx);width:100%;direction:ltr}
+.opt:hover:not(.dis){border-color:var(--p);background:var(--ps)}
+.opt.dis{cursor:default}
+.opt .l{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--mt)}
+.opt.sel .l{background:var(--p);color:#fff}
+.opt.sel{border-color:var(--p);background:var(--ps)}
+.opt.cor{border-color:var(--ok);background:var(--oks)}
+.opt.cor .l{background:var(--ok);color:#fff}
+.opt.wr{border-color:var(--no);background:var(--nos)}
+.opt.wr .l{background:var(--no);color:#fff}
+.fb{margin-top:1.25rem;padding:1rem 1.2rem;border-radius:var(--rs);border-left:4px solid;direction:ltr;text-align:left}
+.fb.cor{background:var(--oks);border-color:var(--ok)}
+.fb.wr{background:var(--nos);border-color:var(--no)}
+.fbt{font-weight:700;margin-bottom:.35rem}
+.fb.cor .fbt{color:var(--ok)}.fb.wr .fbt{color:var(--no)}
+.fb p{font-size:.95rem}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.eintro{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem;text-align:center}
+.rcard{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:2rem;text-align:center}
+.rscore{font-size:3rem;font-weight:800;line-height:1.1;margin-bottom:.5rem}
+.rscore.p{color:var(--ok)}.rscore.f{color:var(--no)}
+.rlbl{color:var(--mt);margin-bottom:1.5rem}
+.rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:1.5rem}
+.rstat{background:var(--sf2);border-radius:var(--rs);padding:1rem}
+.rstat .v{font-size:1.5rem;font-weight:800}
+.rstat .l{color:var(--mt);font-size:.85rem}
+.rlist{text-align:left;margin-top:1.5rem;direction:ltr}
+.ritem{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:1rem 1.2rem;margin-bottom:.75rem;border-left:4px solid var(--bd)}
+.ritem.cor{border-left-color:var(--ok)}.ritem.wr{border-left-color:var(--no)}
+.rq{font-weight:600;margin-bottom:.5rem}
+.ra{font-size:.9rem;margin-bottom:.25rem}
+.ra .l{color:var(--mt)}.ra.cor{color:var(--ok)}.ra.wr{color:var(--no)}
+.re{font-size:.88rem;color:var(--mt);margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--bd)}
+.acard{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:2rem}
+.aown{display:flex;align-items:center;gap:1rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--bd)}
+.aav{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--p),#5c7cfa);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.4rem}
+.aow .n{font-weight:700;font-size:1.1rem}
+.aow .r{color:var(--mt);font-size:.9rem}
+.footer{background:var(--sf);border-top:1px solid var(--bd);padding:1.5rem 1.25rem;text-align:center;margin-top:auto}
+.fdev{font-size:.92rem;color:var(--mt);margin-bottom:.25rem}
+.fdev strong{color:var(--tx)}
+.fcopy{font-size:.82rem;color:var(--mt);opacity:.85}
+.err{background:#fee;color:#c00;padding:1rem;border-radius:8px;border:1px solid #fcc;font-family:monospace;font-size:.85rem;white-space:pre-wrap}
+@media(max-width:640px){.hero{padding:1.75rem 1.25rem}.hero h1{font-size:1.5rem}.app{padding:1.25rem 1rem 2.5rem}.qcard{padding:1.1rem}.qtext{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="tb-in">
+<a class="brand" onclick="go('home')"><span class="bm">IT</span><span>بنك الأسئلة</span></a>
+<nav class="nav">
+<button onclick="go('home')" id="nb-home">الرئيسية</button>
+<button onclick="go('exam')" id="nb-exam">الامتحان الشامل</button>
+<button onclick="go('about')" id="nb-about">حول</button>
+<button class="tbtn" onclick="toggleTheme()"><span id="ti">🌙</span></button>
+</nav></div></header>
+<main id="app" class="app"></main>
+<footer class="footer">
+<p class="fdev">Developed by <strong>Ghaith Waseem Zomat</strong> — غيث وسيم زومط</p>
+<p class="fcopy">© 2026 Ghaith Waseem Zomat. All Rights Reserved.</p>
+</footer>
+<script>
+window.onerror=function(m,u,l,c){var a=document.getElementById("app");if(a)a.innerHTML='<div class="err"><b>ERROR</b>\n'+m+'\nLine: '+l+':'+c+'</div>';return false;};
+
+/* ================= DATA ================= */
+const U=[];
+function addUnit(id,title,q){U.push({id,title,q});}
+
+addUnit("u1","Impact of Information Technology",[
+["Data is __________.",["raw facts","another term for software","the result of a calculation","processed output"],0,"Data is raw facts, such as text or numbers.","Digital Literacy","o"],
+["Software processes data into __________.",["information","calculations","reports","output"],0,"Software processes data into information.","Digital Literacy","o"],
+["A current knowledge and understanding of computers, mobile devices, the web, and related technologies is called __________.",["information literacy","digital literacy","digital citizenship","computer programming"],1,"This is the definition of digital literacy.","Digital Literacy","e"],
+["A computer is an electronic device that operates under the control of __________.",["instructions stored in memory","signals sent by the web","users connected to a network","data printed on hardware"],0,"A computer operates under instructions stored in its memory.","Digital Literacy","s"],
+["The device itself and its components are referred to as __________.",["software","apps","hardware","data"],2,"Hardware is the physical device and its components.","Digital Literacy","s"],
+["Which of the following is an example of software rather than hardware?",["A microprocessor","A silicon chip","A transistor","A productivity app"],3,"Programs and apps are software; the others are physical components.","Digital Literacy","h"],
+["The second generation of computers replaced vacuum tubes with __________.",["display devices","transformers","glass crystals","transistors"],3,"Second-generation computers used transistors.","History","o"],
+["In first-generation computers, __________ controlled the flow of electrons.",["transistors","vacuum tubes","microprocessors","integrated circuits"],1,"Vacuum tubes belong to the first generation.","History","s"],
+["ENIAC and UNIVAC are examples of __________ computers.",["first-generation","second-generation","embedded","personal"],0,"Both are first-generation computers.","History","e"],
+["Compared with vacuum tubes, transistors were all of the following EXCEPT __________.",["smaller","cheaper","larger","more reliable"],2,"Transistors were smaller, cheaper, and more reliable.","History","e"],
+["A silicon chip that is equal to thousands of transistors is called a(n) __________.",["vacuum tube","integrated circuit","embedded computer","network"],1,"An integrated circuit (microchip) equals thousands of transistors.","History","s"],
+["The __________ is described as the brains of a computer.",["microchip reader","transistor","microprocessor","display device"],2,"The microprocessor is the brains of a computer.","History","e"],
+["Which two companies are associated with the personal computer (PC)?",["IBM and Apple","ENIAC and UNIVAC","IBM and UNIVAC","Apple and ENIAC"],0,"The slides link the PC to IBM and Apple.","History","s"],
+["Which sequence shows the correct order of development?",["Transistors, vacuum tubes, integrated circuits","Integrated circuits, transistors, vacuum tubes","Vacuum tubes, integrated circuits, transistors","Vacuum tubes, transistors, integrated circuits"],3,"Vacuum tubes came first, then transistors, then integrated circuits.","History","h"],
+["Internet-based delivery of computer services is known as __________.",["a network","cloud computing","enterprise computing","telecommuting"],1,"This is the definition of cloud computing.","History","e"],
+["__________ is a wireless short-range radio connection.",["Email","Cloud computing","Bluetooth","Kiosk"],2,"Bluetooth is a short-range wireless radio connection.","History","s"],
+["A collection of connected computers is called a(n) __________.",["network","integrated circuit","kiosk","microprocessor"],0,"A network is a collection of connected computers.","History","s"],
+["Wi-Fi stands for __________.",["Wireless Field","Wired Fidelity","Wide Frequency","Wireless Fidelity"],3,"Wi-Fi means Wireless Fidelity.","History","e"],
+["Which of the following is used to share electronic messages and files?",["Bluetooth","Email","ENERGY STAR","GPS"],1,"Email shares electronic messages and files.","History","s"],
+["The principle that objects can be tagged, tracked, and monitored through a local network or across the Internet refers to __________.",["networking","the digital divide","intelligent workspaces","the Internet of Things (IoT)"],3,"IoT connects objects through the Internet or wireless networks.","IoT","o"],
+["A free standing booth that can contain a display device and enables self-service transactions is referred to as __________.",["monitor","bluetooth","Wi-Fi","kiosk"],3,"A kiosk presents information and enables self-service.","IoT","o"],
+["In the IoT, processors are embedded in __________.",["webpages","products (things)","certifications","operating manuals"],1,"IoT processors are built into products and communicate wirelessly or over the Internet.","IoT","e"],
+["According to the material, smart devices can do all of the following EXCEPT __________.",["communicate","locate","manufacture silicon","predict"],2,"Smart devices communicate, locate, and predict.","IoT","e"],
+["A computer that functions as one component in a larger product and has a specific purpose is called a(n) __________ computer.",["embedded","personal","enterprise","cloud"],0,"This is the definition of an embedded computer.","IoT","s"],
+["Which of the following are given as examples of products with embedded computers?",["Resumes and certifications","Printers and vehicles","Websites and webpages","Email and social media"],1,"Printers and vehicles are the slide examples.","IoT","s"],
+["__________ technology stores data on an embedded chip.",["Bluetooth","Speech recognition","Chip-and-pin","Cloud"],2,"Chip-and-pin stores data on an embedded chip.","IoT","e"],
+["Which of the following is an example of using IoT at home?",["Tracking a company's shipping fleet","Monitoring a factory process","Tracking store inventory","Adjusting room temperature remotely"],3,"The others are business uses of IoT.","IoT","s"],
+["A retail store wants to know automatically how many items remain on its shelves. Which is the best solution?",["Retail sensors","A wearable fitness tracker","An alt text tool","A learning management system"],0,"Retail sensors track inventory.","IoT","h"],
+["Shipping companies use IoT to track __________.",["blood pressure and glucose","mileage and locations of vehicles","practice test results","privacy settings"],1,"Shipping companies track mileage and vehicle locations.","IoT","s"],
+["Which of the following is an IoT application in healthcare?",["Starting a washing machine","Viewing intruders on a webcam","Sending patient reminders","Tracking retail inventory"],2,"Patient reminders are a healthcare use of IoT.","IoT","e"],
+["The gap between those who have access to technology and its resources and information, especially on the Internet, and those who do not, is known as the __________.",["Internet of Things","information void","digital divide","accessibility factor"],2,"This is the definition of the digital divide.","Digital Divide","o"],
+["__________ means relating to a particular sector of a population, as defined in terms of factors such as age, income, or background.",["Socioeconomic","Biographic","Demographic","Geographic"],2,"Demographic factors describe sectors of a population.","Digital Divide","o"],
+["__________ means relating to or concerned with the interaction of social and economic factors.",["Demographic","Socioeconomic","Geographic","Biographic"],1,"Socioeconomic combines social and economic factors.","Digital Divide","s"],
+["__________ means based on or derived from the physical features of an area.",["Geographic","Demographic","Socioeconomic","Accessibility"],0,"Geographic relates to the physical features of an area.","Digital Divide","s"],
+["A village in a mountainous region has no Internet access because cables are hard to install there. Which factor of the digital divide is this?",["Demographic","Socioeconomic","Educational","Geographic"],3,"The barrier comes from the physical features of the area.","Digital Divide","h"],
+["Elderly people in a city use technology less than younger people. This difference is mainly __________.",["geographic","demographic","environmental","enterprise"],1,"Age is a demographic factor.","Digital Divide","h"],
+["All of the following are factors of the digital divide listed in the material EXCEPT __________.",["socioeconomic","geographic","electromagnetic","demographic"],2,"The three factors are socioeconomic, geographic, and demographic.","Digital Divide","e"],
+["A person who is familiar with how to use technology is called a digital __________.",["native","citizen","consultant","administrator"],1,"This is a digital citizen.","Digital Divide","e"],
+["Which of the following is listed as a common daily use of the Internet?",["Manufacturing silicon chips","Replacing vacuum tubes","Recycling hardware","Making purchases"],3,"Daily uses include finding information, social media, and purchases.","Digital Divide","s"],
+["Descriptive text added to an object is called __________ text.",["assistive","associative","alternative","accessible"],2,"Alternative (alt) text describes objects for screen readers.","Accessibility","o"],
+["Removing barriers that prevent individuals with disabilities from interacting with data or an app is called __________.",["accessibility","authentication","productivity","digital literacy"],0,"This is the definition of accessibility.","Accessibility","e"],
+["Which pair of tools mainly helps users with visual disabilities?",["Captioning and visual clues","Alt text and screen readers","Pneumatic and foot controls","Audio books and graphic organizers"],1,"Alt text and screen readers are listed under visual accessibility.","Accessibility","s"],
+["Visual clues for notifications and captioning software mainly support users with __________ disabilities.",["visual","mobility","hearing","learning"],2,"These replace or supplement sound.","Accessibility","s"],
+["Hand, foot, facial, or pneumatic controls are accessibility tools for __________.",["hearing","mobility","learning","vision"],1,"They help users with mobility limitations.","Accessibility","e"],
+["Which of the following is NOT listed as a tool for learning disabilities?",["Audio books","Speech recognition","Graphic organizers","On-screen keyboards"],3,"On-screen keyboards are listed under mobility.","Accessibility","h"],
+["The Americans with Disabilities Act (ADA) applies its accommodation requirement to companies with __________ or more employees.",["5","10","15","50"],2,"The threshold is 15 employees.","Accessibility","e"],
+["Which law requires public schools to purchase or acquire funding for adaptive technologies?",["IDEA","ADA","EPA","ENERGY STAR"],0,"This is the Individuals with Disabilities Education Act.","Accessibility","s"],
+["An employee with a disability at a 40-person company requests reasonable accommodation. Which is most relevant?",["IDEA","BYOD","ENERGY STAR","ADA"],3,"The ADA covers workplaces with 15 or more employees; IDEA covers public schools.","Accessibility","h"],
+["Reducing the electricity and environmental waste generated from technology is called __________ computing.",["enterprise","green","cloud","embedded"],1,"This is the definition of green computing.","Green Computing","e"],
+["ENERGY STAR is a program of the __________.",["U.S. Environmental Protection Agency (EPA)","Americans with Disabilities Act (ADA)","Internet Service Provider (ISP)","Individuals with Disabilities Education Act (IDEA)"],0,"ENERGY STAR is an EPA program promoting energy efficiency.","Green Computing","s"],
+["All of the following are green computing practices EXCEPT __________.",["recycling products","using paperless communications","printing all emails","using video conferences"],2,"Printing increases waste.","Green Computing","e"],
+["A company replaces weekly business trips with video meetings. This mainly supports __________.",["chip-and-pin technology","green computing","digital certification","embedded computing"],1,"Video conferencing and telecommuting are listed green practices.","Green Computing","h"],
+["The use of technology by a company's employees to meet the needs of a large business is called __________ computing.",["enterprise","macro","green","resourceful"],0,"This is the definition of enterprise computing.","Enterprise","o"],
+["A company's BYOD policy refers to allowing employees to bring their own __________.",["documents","data","devices","deposits"],2,"BYOD means bring your own device.","Enterprise","o"],
+["Enterprise computing differs according to the company's __________.",["geographic features","functional unit","operating hours only","social media accounts"],1,"Each functional unit uses it differently.","Enterprise","e"],
+["In enterprise computing, which unit tracks employees' personal data?",["Sales","Marketing","Manufacturing","Human resources"],3,"Human resources tracks personal data.","Enterprise","s"],
+["In enterprise computing, managing contacts and processing orders is done by the __________ unit.",["human resources","sales","security","training"],1,"Sales units manage contacts and process orders.","Enterprise","s"],
+["Working from a location that is not one's official workplace, using the Internet and computer technology, is called __________.",["telecommuting","telecommunication","enterprise computing","video conferencing"],0,"This is the definition of telecommuting.","Enterprise","e"],
+["Intelligent workplaces enable workers to do all of the following EXCEPT __________.",["connect to the company's network","communicate with each other","use productivity apps","manufacture vacuum tubes"],3,"The first three are the listed capabilities.","Enterprise","s"],
+["Which of the following is listed as a technology career area?",["Information and systems security","Vacuum tube installation","Geographic farming","Paper archiving"],0,"Information and systems security is one of the listed careers.","Careers","s"],
+["Which of the following helps create a professional online presence?",["Using a nickname and a cartoon photo","Disabling all privacy settings","Uploading a proofread resume","Posting unchecked content"],2,"A proofread resume is recommended.","Careers","e"],
+["When building a professional online presence, you should __________ privacy settings on social media.",["remove","enable","ignore","publish"],1,"Privacy settings should be enabled.","Careers","s"],
+["A graduate wants employers to see examples of her work. What should she add to her uploaded resume?",["Her wireless network key","Her bank card details","Links to digital content she created","Her device's memory instructions"],2,"Links to your own digital content strengthen a resume.","Careers","h"],
+["Certifications are mainly used to __________.",["demonstrate knowledge","reduce electricity use","encrypt personal data","replace all work experience"],0,"They demonstrate knowledge and commitment and help you get a job.","Careers","e"],
+["Which statement about certification exams is correct according to the material?",["They are always free","They are never skills-based","They do not require proof of proficiency","They may be multiple choice or skills-based"],3,"Exams can be either format, usually at authorized centers for a fee.","Careers","h"],
+["Colleges set up web-based training sites where students can check their progress in a course, take practice tests, and exchange messages with the instructor or other students using a __________ management system.",["live","learning","linked","locational"],1,"This is a learning management system (LMS).","Tech in Society","o"],
+["__________ is software used to automate industrial machinery (like CNC mills, lathes, and routers) to create physical parts from digital designs.",["CAST","CARE","CAD","CAM"],3,"CAM is computer-aided manufacturing.","Tech in Society","o"],
+["A classroom where technology is used to facilitate learning and communication is called a(n) __________ classroom.",["embedded","intelligent","enterprise","responsive"],1,"This is the intelligent classroom.","Tech in Society","e"],
+["The use of mobile technology by doctors to access patient records and by patients to monitor conditions is called __________.",["mHealth","IDEA","CAM","BYOD"],0,"This is mobile health.","Tech in Society","s"],
+["Which technology pair is mentioned under transportation?",["ENIAC and UNIVAC","LMS and alt text","GPS and self-driving vehicles","ATMs and kiosks"],2,"These are the transportation examples.","Tech in Society","s"],
+["In computer-aided manufacturing, robots perform work that is __________.",["creative, social, and artistic","dangerous, detailed, or monotonous","legal, medical, or educational","optional, informal, or remote"],1,"These are the types of work listed for CAM robots.","Tech in Society","e"],
+["A wearable monitor sends a patient's glucose readings to a doctor over a wireless network. Which two concepts does this best combine?",["IoT and mHealth","BYOD and CAM","LMS and IDEA","Green computing and ENIAC"],0,"A connected wearable is IoT used in mobile health.","Linking","h"],
+["An employee uses her own laptop to work from home for her company. Which two concepts apply?",["CAM and kiosk","IDEA and LMS","BYOD and telecommuting","Chip-and-pin and alt text"],2,"Her own device is BYOD, and working from home is telecommuting.","Linking","h"],
+["Which of the following is correctly matched?",["Kiosk: a component hidden inside a printer","Embedded computer: a freestanding self-service booth","Data: processed information","Microprocessor: the brains of a computer"],3,"The other definitions are swapped or incorrect.","Linking","h"]
+]);
+
+addUnit("u2","The Web",[
+["A global collection of millions of computers linked together to share information is called the __________.",["Web","Internet","website","browser"],1,"This is the definition of the Internet.","Web Basics","s"],
+["Which statement correctly distinguishes the Web from the Internet?",["The Web and the Internet are exactly the same thing","The Internet is a collection of webpages inside the Web","The Web is a collection of webpages connected through the Internet","The Web is the hardware that connects all computers"],2,"The Web is the collection of webpages; the Internet connects the computers.","Web Basics","h"],
+["An electronic document that can contain text, graphics, sound, video, and links is a __________.",["webpage","web server","protocol","domain name"],0,"This is the definition of a webpage.","Web Basics","e"],
+["A collection of webpages is called a __________.",["browser","hyperlink","home page","website"],3,"A website is a collection of webpages.","Web Basics","s"],
+["A home page that changes as the user interacts with it is referred to as __________ webpage.",["static","reactive","domain","dynamic"],3,"A dynamic page changes as you interact with it.","Web Basics","o"],
+["A home page that does not change is described as __________.",["responsive","static","dynamic","secure"],1,"Static means it does not change.","Web Basics","s"],
+["Most web designers provide content so that it adapts appropriately to the size of the display on any device using __________ web design.",["alternative","reactive","adaptive","responsive"],3,"Responsive web design adapts content to the display size.","Web Basics","o"],
+["An app designed to display webpages is called a __________.",["browser","search engine","web server","web portal"],0,"Browsers display webpages.","Web Basics","e"],
+["Which of the following is NOT a web browser?",["Mozilla Firefox","Microsoft Edge","Bing","Google Chrome"],2,"Bing is a search engine.","Web Basics","h"],
+["The webpage that appears when you open a browser is called the __________.",["footer page","home page or start page","portal page","cached page"],1,"This is the browser's home or start page.","Web Basics","s"],
+["A specially formatted word, phrase, or graphic that displays a webpage or performs an action is a __________.",["keyword","breadcrumb","cookie","hyperlink"],3,"This is the definition of a hyperlink.","Web Basics","e"],
+["Each webpage is assigned an address that identifies the location of the page on the Internet, called a(n) __________.",["Hypertext Transfer Protocol (HTTP)","Internet Protocol (IP)","top-level domain (TLD)","uniform resource locator (URL)"],3,"A URL is the web address of a page.","URLs","o"],
+["A standardized procedure computers use to exchange information is called a __________.",["protocol","query","certificate","domain"],0,"This is the definition of a protocol.","URLs","s"],
+["The most common way to transfer information and retrieve a webpage is __________.",["TLS","SEO","HTTP","DRM"],2,"HTTP is the Hypertext Transfer Protocol.","URLs","e"],
+["A __________ stores webpages and delivers them to computers requesting them.",["web browser","web server","web directory","web portal"],1,"This is the role of a web server.","URLs","s"],
+["In the URL http://www.cengage.com/student/index.html, which part is the pathname?",["http://","www.cengage.com","cengage.com","student/index.html"],3,"The pathname is student/index.html.","URLs","h"],
+["In the same URL, which part is the domain name?",["cengage.com","www.cengage.com","index.html","http://"],0,"cengage.com is the domain name; www.cengage.com is the server address.","URLs","h"],
+["In the URL http://www.cengage.com/student/index.html, \"index.html\" is the __________.",["protocol","server address","webpage file name","top-level domain"],2,"It is the name of the webpage file.","URLs","e"],
+["According to the material, an IP address is a unique set of __________.",["three letters","four to six numbers","two words","ten symbols"],1,"The slides define it as four to six numbers.","URLs","e"],
+["A __________ identifies one or more IP addresses.",["domain name","digital certificate","search operator","navigation bar"],0,"Example: cengage.com.","URLs","s"],
+["The three-letter extension after the period in a domain name is called the __________.",["protocol","pathname","top-level domain","server address"],2,"Examples are .com, .edu, and .gov.","URLs","s"],
+["Top-level domains are approved by __________.",["W3C","IETF","ISP","PTI"],3,"PTI is Public Technical Identifiers.","URLs","e"],
+["The __________ displays the location of the current webpage.",["address bar","footer","navigation bar","header"],0,"The address bar shows the current location.","Navigation","e"],
+["A copy of each page you view, kept by the browser, is called the __________.",["cookie","cache","breadcrumb","query"],1,"This is the browser cache.","Navigation","s"],
+["The path you followed to display a webpage is shown by __________.",["cookies","spiders","breadcrumbs","hyperlinks"],2,"Breadcrumbs show your path.","Navigation","s"],
+["Which of the following is correctly matched?",["Cache: the path followed to reach a page","Cookie: a copy of each viewed page","Breadcrumbs: a file that scrambles data","Back and Forward buttons: used to revisit webpages"],3,"The other definitions are wrong.","Navigation","h"],
+["An ISP is a company that __________.",["sells internet access","promotes net neutrality","manages and assigns top-level domains","manages C2C e-commerce"],0,"An Internet service provider sells Internet access.","Standards","o"],
+["A wired device that sends and receives data over telephone or cable lines is a __________.",["hot spot","modem","browser","web server"],1,"This is a modem.","Standards","s"],
+["A wireless network device that provides Internet connections to mobile computers and devices is a __________.",["web portal","modem cable","hot spot","digital certificate"],2,"This is a hot spot.","Standards","e"],
+["Which organization sets rules for routing data, securing websites, and responsible Internet use?",["IETF","W3C","PTI","EPA"],0,"These belong to the Internet Engineering Task Force.","Standards","e"],
+["Which organization is concerned with building webpages and with browser and search engine design?",["IETF","PTI","ISP","W3C"],3,"This is the World Wide Web Consortium.","Standards","h"],
+["A(n) __________ website gathers, organizes, and then distributes web content.",["content aggregator","search engine","entertainment","media sharing"],0,"This is a content aggregator.","Websites","o"],
+["An informal website with time-stamped articles or posts is a __________.",["wiki","blog","web portal","web directory"],1,"This is the definition of a blog.","Websites","s"],
+["A collaborative website where users can modify and publish content is called a __________.",["blog","portal","wiki","storefront"],2,"This is a wiki.","Websites","s"],
+["A website that combines pages from many sources is a __________.",["web app","media sharing site","social network","web portal"],3,"This is a web portal.","Websites","e"],
+["YouTube and TikTok are examples of __________ sites.",["media sharing","content aggregator","comparison shopping","web directory"],0,"They display and share media.","Websites","s"],
+["An app stored on an Internet server and run entirely in a browser is a __________.",["mobile hot spot","web app","search box","web server"],1,"This is the definition of a web app.","Websites","e"],
+["Which of the following is an example of a web app?",["Mozilla Firefox","Cable modem","Google Docs","PTI"],2,"Slack, Trello, and Google Docs are the examples.","Websites","s"],
+["All of the following are advantages of web apps EXCEPT __________.",["access from any Internet-connected device","collaboration with others","access to the latest version without installing updates","full operation without an Internet connection"],3,"You must be online to use web apps.","Websites","h"],
+["Which is a disadvantage of web apps?",["They often have fewer features and run more slowly","They use up most of the device's storage","They require manual installation of every update","They prevent any collaboration"],0,"This is listed among the cons.","Websites","e"],
+["Which part at the top of a webpage identifies the sponsor and includes the title and search tool?",["Body","Header","Footer","Cache"],1,"These belong to the header.","Components","e"],
+["The main content area of a webpage is the __________.",["header","footer","body","navigation bar"],2,"The body holds the main content.","Components","s"],
+["A security method that scrambles or codes data is called __________.",["encryption","paraphrasing","indexing","aggregation"],0,"Encrypted data is unreadable until decrypted.","Components","s"],
+["Which of the following indicates an encrypted website connection?",["The message \"secure website\" in the address bar","http in the URL","A shield icon in the address bar","https in the URL"],3,"HTTPS indicates a secure connection; the slide also shows a lock icon.","Components","o"],
+["A __________ contains the website's special key signed by a trusted third party.",["cookie","digital certificate","digital wallet","citation"],1,"This is a digital certificate.","Components","e"],
+["Business transactions on electronic networks such as the Internet are called __________.",["enterprise computing","e-commerce","information literacy","net neutrality"],1,"This is the definition of e-commerce.","E-Commerce","e"],
+["Which of the following best describes business-to-business (B2B) e-commerce purchases?",["Pricing can vary based on level of service.","Customers bid on items being sold by other customers.","The consumer is the decision maker.","Customers can pick up the purchased item in a physical store."],0,"B2B pricing depends on the level of service.","E-Commerce","o"],
+["In B2B e-commerce, purchasing decisions are usually made by __________.",["a single consumer","an online auction","a team of people","a search engine"],2,"B2B decisions are made by a team.","E-Commerce","h"],
+["Which type represents most e-commerce?",["B2C","C2C","3D Secure","B2B"],3,"Most e-commerce is business-to-business.","E-Commerce","e"],
+["Online classified ads and online auctions are examples of __________ e-commerce.",["C2C","B2B","B2C","TLS"],0,"These are consumer-to-consumer.","E-Commerce","s"],
+["A company sells technical support and staff training online to another company. This is __________.",["B2C","B2B","C2C","a comparison shopping site"],1,"Services between businesses are B2B.","E-Commerce","h"],
+["All of the following are disadvantages of e-commerce EXCEPT __________.",["fraud","security","convenience","indirect experience"],2,"Convenience is an advantage.","E-Commerce","e"],
+["An e-commerce website that sells products or services is called an electronic __________.",["directory","wallet","portal","storefront"],3,"This is an electronic storefront.","E-Commerce","s"],
+["A business-to-consumer (B2C) website tracks the items you place in a shopping cart using __________.",["Transport Layer Security (TLS) protocol","digital wallet","crawlers","cookies"],3,"Cookies track selected items.","E-Commerce","o"],
+["Which statement about cookies is correct?",["They are small text files stored on your computer","They are hardware devices installed on a web server","They are certificates signed by a third party","They are programs that comb the web"],0,"Websites create these files on your computer.","E-Commerce","h"],
+["A standard protocol for securing Internet credit card transactions, using encryption and digital certificates, is __________.",["HTTP","3D Secure","SEO","Creative Commons"],1,"This is 3D Secure.","E-Commerce","e"],
+["__________ provides encryption and other services to prevent identity theft.",["Hypertext Transfer Protocol (HTTP)","Digital rights management (DRM)","Transport Layer Security (TLS)","Search engine optimization (SEO)"],2,"This is the role of TLS.","E-Commerce","s"],
+["Which of the following is a mobile payment service according to the material?",["PayPal","Venmo","Zelle","Google Wallet"],3,"Apple Pay and Google Wallet are listed as mobile payment services.","E-Commerce","h"],
+["BizRate and PriceGrabber are examples of __________.",["comparison shopping sites","online payment services","web directories","media sharing sites"],0,"They compare prices from multiple vendors.","E-Commerce","e"],
+["Which of the following provides coupon codes and deal alerts?",["Trello","RetailMeNot","Tumblr","Slack"],1,"RetailMeNot and PayPal Honey do this.","E-Commerce","s"],
+["The ability to find, evaluate, use, and communicate online information is __________.",["digital rights","search optimization","information literacy","responsive design"],2,"This is information literacy.","Info Literacy","e"],
+["Software that combs the web to find webpages is called a __________.",["spider or crawler","wiki","cookie","browser cache"],0,"Spiders add data to build the index.","Info Literacy","s"],
+["A search term that a search engine uses to find information in its index is a __________.",["hit","query","filter","citation"],1,"This is a query.","Info Literacy","e"],
+["Arranging content order, including keywords, and linking content so search engines can better index a website is called __________.",["responsive web design","content aggregation","search engine optimization","digital rights management"],2,"These are SEO techniques.","Info Literacy","s"],
+["Who or what creates the index for a web directory?",["A digital spider","A search operator","A wiki","A human editor"],3,"A web directory is created by a human editor.","Info Literacy","o"],
+["What mainly distinguishes a search engine from a web directory?",["A search engine's index is built by software; a directory is created by a human editor","A search engine works offline; a directory works online","A search engine is edited by users; a directory is built by spiders","A search engine sells Internet access; a directory stores webpages"],0,"Spiders serve search engines; human editors serve directories.","Info Literacy","h"],
+["A tool that concentrates on specific resources, such as scholarly journals, is a __________ search tool.",["general","specialized","dynamic","sponsored"],1,"This is a specialized search tool.","Info Literacy","e"],
+["A descriptive word you enter to obtain a list of results is a __________.",["hyperlink","breadcrumb","keyword","domain"],2,"This is a keyword.","Info Literacy","s"],
+["Which of the following is recommended before starting a search?",["Open every sponsored link first","Use as few details as possible","Delete the browser's home page","Phrase the search term as a question"],3,"This is one of the listed preparation steps.","Info Literacy","h"],
+["Results labeled \"Ad\" or \"Sponsored link\" come from __________.",["advertisers","human editors","internet standards organizations","your browser cache"],0,"These are paid results.","Info Literacy","e"],
+["Which operator finds webpages containing the exact words in order?",["Wildcard (*)","Quotation marks (\" \")","Vertical bar (|)","Hyphen (-)"],1,"Quotation marks search for the exact phrase.","Operators","e"],
+["A vertical bar (|) between keywords indicates __________.",["NOT","AND","OR","a range"],2,"It means either keyword.","Operators","s"],
+["A user wants results about jaguars but not cars. Which search is correct?",["jaguar | car","\"jaguar car\"","jaguar *car","jaguar -car"],3,"The minus sign means NOT.","Operators","h"],
+["Which search finds laptops priced from $550 to $700?",["laptop $550..$700","laptop $550|$700","laptop $550-$700","laptop \"$550 $700\""],0,"Two periods between numbers define a range.","Operators","h"],
+["The word \"walk\" in \"walks, walking, walked\" is called the __________.",["wildcard","word stem","operator","query filter"],1,"A word stem is the base of a word.","Operators","s"],
+["__________ refers to the concept that ISPs must provide the same level of service to all websites.",["Sponsored match","Net neutrality","Fair practice","Creative commons"],1,"This is net neutrality.","Net Neutrality","o"],
+["Without net neutrality, ISPs could __________.",["abolish all top-level domains","make all websites static","charge more for content requiring more resources","remove copyright from all works"],2,"This is the concern stated in the material.","Net Neutrality","h"],
+["Bandwidth refers to the __________.",["size of a search directory","speed of an internet search","capacity of a communication channel","security of a website"],2,"Bandwidth describes channel capacity.","Net Neutrality","o"],
+["In the CARS checklist, the A stands for __________.",["authority","adaptability","accessibility","accuracy"],3,"CARS is Credibility, Accuracy, Reasonability, Supportability.","Rights","o"],
+["In the CARS checklist, the S stands for __________.",["Supportability","Security","Sponsorship","Simplicity"],0,"S is Supportability.","Rights","s"],
+["Unique and original works such as ideas, art, and product names are called __________.",["public domain","intellectual property","citations","digital certificates"],1,"This is intellectual property.","Rights","e"],
+["__________ gives authors and artists the legal right to sell, publish, or distribute their work.",["Fair use","Public domain","Copyright","Plagiarism"],2,"This is copyright.","Rights","s"],
+["__________ refers to technologies used to fight software piracy and unauthorized copying.",["Copyright","Public domain","Intellectual property","Digital rights management"],3,"These technologies are DRM.","Rights","o"],
+["Work that is available to the public and not subject to copyright is in the __________.",["public domain","top-level domain","web directory","fair use doctrine"],0,"This is the public domain.","Rights","s"],
+["__________ doctrine allows limited use or copyrighted material without owner's permission.",["Fair use","Citation","Plagiarism","Digital rights"],0,"Fair use permits limited use.","Rights","o"],
+["A student copies one sentence from a copyrighted article under fair use. What must the student include?",["A digital certificate","A citation to the source","A Creative Commons payment","A DRM key"],1,"Fair use must include a citation.","Rights","h"],
+["Creative Commons is a __________.",["government agency that approves domains","protocol that encrypts payments","nonprofit organization that lets creators license and share work","search engine for scholarly journals"],2,"It is a nonprofit whose licenses are based on copyright law.","Rights","e"],
+["The moral principles that govern behavior are called __________.",["standards","protocols","citations","ethics"],3,"This is the definition of ethics.","Rights","s"],
+["A reference to a source, such as a public work, is a __________.",["citation","query","hyperlink","license"],0,"This is a citation.","Rights","s"],
+["A student restates another author's idea in her own words and presents it as her own, with no citation. This is __________.",["fair use","plagiarism","public domain use","digital rights management"],1,"Paraphrasing without credit can be plagiarism.","Rights","h"]
+]);
+
+addUnit("u3","Cybersecurity and Safety",[
+["Which of the following attacks involves registering a fake website so users who misspell a URL are directed to the site?",["Adware","Social engineering","Typo squatting","Spyware"],2,"It exploits typing errors.","Attackers","o"],
+["All of the following verification methods can be used in multi-factor authentication EXCEPT __________.",["credit card and smartphone","password and bank card","student ID and fingerprint","smartphone and face recognition"],0,"Both are \"something you have\".","Auth","o"],
+["__________ refers to the process of ensuring that the person requesting access to a resource is really who he/she claims to be.",["Authorization","Verification","Authentication","Identification"],2,"This is authentication.","Auth","o"],
+["Which of the following attacks locks down a user's device until a fee is paid?",["Kidnapping","Keylogging","Virus","Ransomware"],3,"Ransomware demands payment.","Malware","o"],
+["Which of the following indicates an encrypted website connection?",["The message \"secure website\" in the address bar","http in the URL","A shield icon in the address bar","https in the URL"],3,"https indicates encryption.","Auth","o"],
+["What is the most important step to protecting a device?",["Keeping your device turned off when not being used","Promptly installing patches","Using antimalware software","Backing up your data once per month"],1,"Patches fix vulnerabilities.","Defenses","o"],
+["Which of the following attacks pretends to be a program performing normal activity?",["Virus","Trojan","Phishing","Worm"],1,"A Trojan disguises itself.","Malware","o"],
+["Cybersecurity refers to protecting devices, networks, and programs with practices, processes, __________ and __________.",["policies","people","technologies","malware"],2,"Practices, processes, and technologies.","Attackers","o"],
+["An attack that occurs when an attacker steals your Social Security number and then uses that to impersonate you is called __________.",["identity theft","data theft","data scraping","personal heist"],0,"Personal information is used to commit fraud.","Privacy","o"],
+["What is the name of the technology hazard that impacts your muscles, nerves, tendons, and ligaments?",["KTI","RSI","SISI","CSI"],1,"Repetitive strain injury.","Hazards","o"],
+["What category of cyber attacker sells software vulnerabilities to the highest bidder?",["Hacktivists","State actors","Brokers","Cyberterrorists"],2,"Brokers sell vulnerability knowledge.","Attackers","o"],
+["Which of the following is correct about antimalware software?",["Antimalware software should be recognized as one tool for protection.","You should always turn off built-in antimalware software because it can slow down your computer.","Antimalware software is the only defense that you need on your computer to protect against cyberattacks.","Antimalware software should only be manually turned on when you are under attack."],0,"Protection needs several layers.","Defenses","o"],
+["A risk of data collection is __________.",["it takes time for merchants to collect the data","there may not be enough data collected for it to be worth the effort","data can only be collected when a smartphone is in sleep mode","the accuracy of the data cannot be verified"],3,"It is a listed risk.","Privacy","o"],
+["The one factor that undoubtedly accounts for the greatest difficulty in preventing attacks is __________.",["Universally connected devices","User confusion","Increased speed of attacks","Decreased law enforcement"],0,"Connectivity exposes every device to attack.","Attackers","o"],
+["The most important characteristic of a password that makes it resistant to attacks is __________.",["how quickly it can be memorized","complexity","native language","length"],3,"Short passwords are weak.","Auth","o"],
+["The primary goal of cyber attackers is to __________.",["cause panic","make money","damage hardware","promote an ideology"],1,"Financial gain is primary.","Attackers","s"],
+["Attackers can scan millions of devices and attack without human help. This difficulty relates to __________.",["attack sophistication","user confusion","increased speed of attacks","universal encryption"],2,"Scan-and-attack increases speed.","Attackers","e"],
+["Attacks becoming more difficult to detect describes __________.",["attack sophistication","user confusion","scan and attack","universal connectivity"],0,"This is sophistication.","Attackers","s"],
+["Any entity responsible for launching cyberattacks is a __________.",["broker","script kiddie","hacktivist","threat actor"],3,"It is the general term.","Attackers","e"],
+["Attackers who lack knowledge but use automated attack software are __________.",["brokers","script kiddies","state actors","cybercriminals"],1,"They rely on ready-made tools.","Attackers","s"],
+["A person attacks a company only because he disagrees with its policies. He is best described as a __________.",["cyberterrorist","broker","hacktivist","state actor"],2,"Hacktivists target those they disagree with.","Attackers","h"],
+["Which attacker's goal is disruption and panic, driven by ideology?",["Cyberterrorist","Cybercriminal","Script kiddie","Broker"],0,"This defines a cyberterrorist.","Attackers","h"],
+["Which captures a user's keystrokes or screen images?",["Trojan","Ransomware","Adware","Keylogger"],3,"Used to find passwords.","Malware","s"],
+["A program designed to copy itself into other programs is a __________.",["Trojan","virus","keylogger","rootkit"],1,"Self-copying defines a virus.","Malware","e"],
+["A user installs a \"free calculator\" that secretly performs harmful actions. This is a __________.",["Trojan","virus","ransomware","zombie attack"],0,"Malware posing as a normal program.","Malware","h"],
+["Which is true of all malware as defined in the unit?",["It always demands a fee","It always copies itself","It enters a device without the user's knowledge","It only targets businesses"],2,"It enters unnoticed and causes harm.","Malware","e"],
+["Social engineering attacks often succeed because they exploit __________.",["software patches","human emotions","weak firewalls","hardware faults"],1,"Curiosity, trust, and fear.","Social Eng","e"],
+["A message that falsely claims to be from a legitimate enterprise is __________.",["baiting","tailgating","typo squatting","phishing"],3,"This defines phishing.","Social Eng","s"],
+["Phishing tailored to a specific individual or organization is __________.",["vishing","smishing","spear phishing","scareware"],2,"It is targeted.","Social Eng","s"],
+["A fake email aimed at a company's CEO to obtain sensitive data is best classified as __________.",["whaling","smishing","quid pro quo","a watering hole attack"],0,"Whaling targets executives.","Social Eng","h"],
+["Phishing through text messages is called __________.",["vishing","smishing","whaling","piggybacking"],1,"SMS phishing.","Social Eng","e"],
+["A caller uses an AI-altered voice to obtain your password. This is __________.",["smishing","baiting","typo squatting","vishing"],3,"Voice phishing.","Social Eng","e"],
+["A USB stick deliberately left in a public place is an example of __________.",["baiting","quid pro quo","tailgating","whaling"],0,"It lures the victim.","Social Eng","s"],
+["A fake technician offers to fix your computer if you give him your login details. This is __________.",["baiting","scareware","quid pro quo","tailgating"],2,"A service is exchanged for access.","Social Eng","h"],
+["An unauthorized person follows an employee into a restricted room. This is __________.",["watering hole","tailgating","baiting","spear phishing"],1,"A physical attack.","Social Eng","e"],
+["An employee transfers money after receiving an email that impersonates a senior executive. This is __________.",["whaling","smishing","quid pro quo","business email compromise"],3,"In BEC the executive is impersonated; in whaling the executive is the target.","Social Eng","h"],
+["A pop-up says \"Your PC is infected! Buy our cleaner now.\" This is __________.",["scareware","adware","ransomware","phishing by voice"],0,"It uses fear; nothing is locked.","Social Eng","e"],
+["Hackers infect a legitimate website often visited by one industry's employees. This is __________.",["typo squatting","spear phishing","a watering hole attack","an evil twin"],2,"A trusted real site is compromised.","Social Eng","h"],
+["Which is NOT listed as a social engineering defense?",["Think before you click","Research sources","Deny unsolicited offers of assistance","Accept all requests for help"],3,"Such requests should be rejected.","Social Eng","e"],
+["Name, address, and health records are known as __________.",["data trail","PII","big data","adware"],1,"Personally Identifiable Information.","Privacy","s"],
+["The digital record of your activity is your __________.",["data trail","data backup","faceprint","data lake"],0,"Created whenever you use technology.","Privacy","e"],
+["Which statement about adware is correct according to the unit?",["It locks files","It records keystrokes","It is not harmful but can be annoying","It copies itself into programs"],2,"It results in advertisements.","Privacy","h"],
+["Which action best protects privacy?",["Trading information for a coupon","Emailing your ID number","Posting all details online","Shredding financial documents"],3,"A listed privacy measure.","Privacy","e"],
+["Being too close to a screen without breaks can cause __________.",["eyestrain","identity theft","e-waste","cyberbullying"],0,"Stated physical hazard.","Hazards","e"],
+["Anxiety when not using a device is a sign of __________.",["RSI","technology addiction","a sedentary lifestyle","ergonomics"],1,"Obsession plus anxiety.","Hazards","e"],
+["Which is a behavioral rather than a physical hazard?",["Eyestrain","Tendon damage","Hindered social interaction","Nerve pain"],2,"It concerns behavior.","Hazards","h"],
+["Which is NOT a harmful feature of cyberbullying mentioned?",["Seems to never end","Everyone knows about it","May follow for a lifetime","It always ends when the device is off"],3,"It tends to persist.","Hazards","e"],
+["About how much e-waste is generated worldwide each year?",["4 million tons","40 million tons","400 million tons","40 billion tons"],1,"The slide states 40 million.","Hazards","e"],
+["The design and arrangement of items for safe and efficient use is __________.",["ergonomics","biometrics","robotics","topology"],0,"This defines ergonomics.","Hazards","s"],
+["The recommended viewing distance from a screen is __________.",["8 to 12 inches","10 to 18 inches","18 to 28 inches","30 to 40 inches"],2,"From the ergonomics figure.","Hazards","h"],
+["The viewing angle to the center of the screen should be about __________.",["5°","20°","45°","90°"],1,"20°; elbows are about 90°.","Hazards","h"],
+["Which promotes e-waste reduction?",["MFA","RSI","PII","SEM"],3,"Sustainable Electronics Management.","Hazards","e"],
+["Which pair is valid MFA?",["Password and PIN","Fingerprint and face","Password and fingerprint","Smartphone and card"],2,"Two distinct factors.","Auth","h"],
+["Facial recognition measures landmarks called __________.",["nodal points","iris patterns","keystrokes","access points"],0,"They form a numerical faceprint.","Auth","s"],
+["Eye biometrics identify unique patterns in the __________.",["eyelid","iris","eyebrow","eyelash"],1,"The iris is used.","Auth","e"],
+["A software fix for a program's vulnerability is a __________.",["backup","firewall","virus","patch"],3,"Definition of a patch.","Defenses","s"],
+["Which is NOT a listed cloud-based backup feature?",["Automatic continuous backup","Delayed deletion","Removal of all malware","Universal access"],2,"Backup copies files; it does not clean them.","Defenses","e"],
+["Which browser mode gives maximum protection but often breaks websites?",["Basic","Strict","Balanced","Standard"],1,"It blocks almost all trackers.","Defenses","h"],
+["Antivirus software may do all of the following to an infected file EXCEPT __________.",["publish it","clean it","quarantine it","delete it"],0,"Clean, quarantine, or delete.","Defenses","e"]
+]);
+
+addUnit("u4","Networking",[
+["An ISP is a company that __________.",["sells internet access","promotes net neutrality","manages and assigns top-level domains","manages C2C e-commerce"],0,"ISPs provide Internet connectivity, usually for a fee.","Devices","o"],
+["A system of two or more linked devices is a __________.",["protocol","node","network","topology"],2,"Definition of a network.","Devices","s"],
+["Any device on a network is called a __________.",["node","hub","host key","server only"],0,"Phones, printers, and computers are nodes.","Devices","s"],
+["Which device connects two or more networks and directs information flow?",["Switch","Router","NIC","NAS"],1,"A switch connects devices; a router connects networks.","Devices","h"],
+["A network switch transfers data __________.",["to every device","only to the Internet","only to the server","only to the intended recipient"],3,"Stated in the knowledge check.","Devices","e"],
+["A circuit board that connects a computer to a network is a __________.",["modem","router","NIC","firewall"],2,"Network interface card.","Devices","e"],
+["Which modem uses existing copper telephone wiring?",["DSL modem","Cable modem","Cellular modem","Satellite modem"],0,"Cable modems use cable TV lines.","Devices","h"],
+["VoIP and connecting smart devices are capabilities mentioned for __________.",["body area networks","home networks","extranets","ring networks"],1,"Listed home network capabilities.","Devices","e"],
+["In which topology are all devices attached to a central cable?",["Star","Ring","Mesh","Bus"],3,"Bus uses one central cable.","Topology","s"],
+["In a star network, all devices are attached to a __________.",["central cable","neighboring device only","central device","cellular tower"],2,"A central device, not a cable.","Topology","s"],
+["Data travels from one device to the next in a __________ network.",["ring","bus","star","mesh"],0,"Ring topology.","Topology","e"],
+["Which topology has every device interconnected with each other?",["Bus","Mesh","Star","Ring"],1,"Mesh.","Topology","h"],
+["In a client/server network, access to resources is controlled by the __________.",["client","switch","peer","server"],3,"Clients request; the server controls.","Topology","e"],
+["In which network does each computer act as both client and server?",["Client/server","Extranet","Peer-to-peer","VPN"],2,"P2P peers connect directly.","Topology","s"],
+["A network in a school or office complex is a __________.",["LAN","WAN","MAN","PAN"],0,"Limited area.","Types","s"],
+["The Internet is an example of a __________.",["LAN","WAN","MAN","BAN"],1,"Large geographic region.","Types","e"],
+["A network operating within a city or county is a __________.",["PAN","LAN","WAN","MAN"],3,"Metropolitan area network.","Types","e"],
+["Implanted biosensors that modify health or activity form a __________.",["MAN","LAN","BAN","WAN"],2,"A BAN is a type of PAN.","Types","h"],
+["The approximate range of a PAN is __________.",["30 feet","300 feet","3 miles","3 inches"],0,"About 30 feet.","Types","e"],
+["A private network for authorized employees is an __________.",["extranet","intranet","Internet","evil twin"],1,"Internal use.","Types","s"],
+["Suppliers are allowed to access part of a company's network. This is an __________.",["intranet","Ethernet","Internet P2P network","extranet"],3,"It admits outside partners.","Types","h"],
+["A secure private path across a public network is a __________.",["LAN","NAS","VPN","SSID"],2,"Virtual private network.","Types","e"],
+["The most common standard for wired networks is __________.",["Ethernet","Bluetooth","Wi-Fi","IrDA"],0,"Ethernet.","Protocols","s"],
+["A common set of rules for exchanging information on a network is a __________.",["topology","protocol","firewall","standard key"],1,"Definition of a protocol.","Protocols","e"],
+["Which establishes conversations between two devices?",["IP","MAC","SSID","TCP"],3,"TCP sets up; IP routes.","Protocols","h"],
+["Which defines how data is routed through a network?",["TCP","NFC","IP","WPA"],2,"Routing is IP's role.","Protocols","h"],
+["IPv6 was needed mainly because IPv4 __________.",["could not provide enough addresses","could not use cables","had no passwords","worked only wirelessly"],0,"Address shortage.","Protocols","e"],
+["Which technology is used in tollbooth transponders?",["IrDA","RFID","NFC","VoIP"],1,"Radio signals through antennas.","Protocols","e"],
+["Tapping a credit card for close-range payment uses __________.",["IrDA","cellular","Ethernet","NFC"],3,"Near field communication.","Protocols","h"],
+["TV remote controls commonly rely on __________.",["NFC","RFID","IrDA","Ethernet"],2,"Infrared transmission.","Protocols","e"],
+["Most IoT devices can only connect to __________ Wi-Fi.",["2.4 GHz","5 GHz","6 GHz","60 GHz"],0,"Stated in IoT setup.","Protocols","h"],
+["What bridges IoT smart devices and the Wi-Fi network?",["NAS","Central hub","Cellular tower","Keylogger"],1,"The IoT hub.","Protocols","e"],
+["Which is a disadvantage of cloud computing?",["Automatic backup","Easy sharing","Saved device space","No access to files without Internet"],3,"It depends on connectivity.","Cloud","e"],
+["An \"always-on\" connection that transmits large amounts of data is __________.",["dial-up","Bluetooth","broadband","infrared"],2,"Broadband.","Cloud","s"],
+["A series of characters validating a request to join a wireless network is the __________.",["wireless network key","MAC address","SSID","IP address"],0,"It works like a password.","Cloud","e"],
+["A mobile hot spot creates Wi-Fi using the phone's __________.",["infrared port","cellular network","NFC chip","Ethernet card"],1,"It shares cellular data.","Cloud","h"],
+["Which gains administrator-level access to a computer or network?",["Spyware","DoS","Zombie","Rootkit"],3,"\"Root\" access.","Security","s"],
+["Which tracks and transmits personal information?",["Rootkit","DoS","Spyware","Firewall"],2,"Spyware.","Security","s"],
+["Thousands of computers flood one server with traffic. This is __________.",["a DDoS attack","a DoS attack from a single source","an evil twin","a rootkit"],0,"Multiple computers make it distributed.","Security","h"],
+["An infected device controlled remotely is a __________.",["node key","zombie","Trojan hub","proxy"],1,"Definition of a zombie.","Security","e"],
+["A fraudulent Wi-Fi network that looks normal is called __________.",["typo squatting","hot spot","watering hole","evil twin"],3,"It imitates a real network.","Security","s"],
+["A protective barrier between a network and the Internet is a __________.",["switch","modem","firewall","NAS"],2,"Definition of a firewall.","Security","e"],
+["Which statement is correct?",["Hardware firewalls are physical devices usually on corporate networks","Software firewalls are only used in cell towers","A firewall replaces all passwords","Hardware firewalls are apps installed on phones"],0,"Software firewalls are installed locally.","Security","h"],
+["Hard drives connected directly to a network for central storage are called __________.",["NIC","NAS","SSID","ISP"],1,"Network attached storage.","Security","e"],
+["Scrambling data so it is unrecognizable is __________.",["filtering","authenticating","routing","encrypting"],3,"A key unlocks it.","Security","s"],
+["Which is used to encrypt wireless traffic?",["TCP","NFC","WPA","SSID"],2,"Wi-Fi Protected Access.","Security","h"],
+["The SSID is the __________.",["wireless network name","device's hardware address","encryption key","router's firmware"],0,"Service Set Identifier.","Security","e"],
+["To allow only specific devices to join, you can specify their __________.",["SSIDs","MAC addresses","TLDs","URLs"],1,"A MAC address is a unique hardware address.","Security","h"],
+["Which does NOT improve wireless safety?",["Changing the default password","Updating router firmware","Enabling encryption","Keeping the default network name"],3,"Defaults should be changed.","Security","e"]
+]);
+
+addUnit("u5","Digital Transformation",[
+["Which of the following best describes business-to-business (B2B) e-commerce purchases?",["Pricing can vary based on level of service.","Customers bid on items being sold by other customers.","The consumer is the decision maker.","Customers can pick up the purchased item in a physical store."],0,"B is C2C; C and D describe consumer purchases.","E-Commerce","o"],
+["The integration of digital technologies into business activities, culture, and customer experiences is __________.",["cloud computing","prompt engineering","digital transformation","distributed computing"],2,"Definition.","Cloud","s"],
+["Cloud technology running on your own hardware without the Internet is a __________ cloud.",["private","public","shared","free"],0,"Private cloud.","Cloud","e"],
+["Which statement is correct?",["The Internet and cloud computing are identical","The Internet makes public cloud computing possible","A public cloud uses only your hardware","Private cloud requires multiple customers"],1,"The Internet is the enabling tool.","Cloud","h"],
+["Running apps on hardware in your own office is __________ hosting.",["public","serverless","cloud-native","on-premises"],3,"On-premises.","Cloud","e"],
+["Fees based on monthly usage are called __________.",["flat licensing","open source","pay-as-you-go","peer-to-peer"],2,"You pay for what you use.","Cloud","s"],
+["Which is NOT a cloud technology characteristic?",["On-demand self-service","Fixed capacity","Resource pooling","Measured service"],1,"Cloud has rapid elasticity.","Cloud","e"],
+["Components on multiple computers working as one system describe __________.",["distributed computing","augmented reality","omnichannel","on-premises hosting"],0,"Definition.","Cloud","h"],
+["Google Docs and Zoom are examples of __________.",["IaaS","PaaS","DBaaS","SaaS"],3,"Software delivered online.","Service Models","s"],
+["Running apps without managing servers is __________.",["SaaS","IaaS","PaaS","RaaS"],2,"Platform as a Service.","Service Models","e"],
+["A customer configures routing, operating systems, and storage in the cloud. This is __________.",["SaaS","IaaS","PaaS","FWaaS"],1,"Infrastructure control.","Service Models","h"],
+["Which model is mainly associated with application developers?",["PaaS","SaaS","IaaS","RaaS"],0,"SaaS serves users; IaaS serves network architects.","Service Models","h"],
+["Which delivers intrusion prevention and web filtering?",["DBaaS","RaaS","SaaS","FWaaS"],3,"Firewall as a Service.","Service Models","e"],
+["Which service is used by \"affiliates\" to execute attacks?",["FWaaS","PaaS","RaaS","IaaS"],2,"Ransomware as a Service.","Service Models","e"],
+["Services that help companies customize customer interactions are __________.",["CAM","CRM","RPA","PCI"],1,"Customer relationship management.","Service Models","s"],
+["Which is NOT listed as a leading cloud provider?",["Netflix","Microsoft Azure","Alibaba Cloud","Amazon Web Services"],0,"Netflix appears as an AI example.","Service Models","e"],
+["Which statement about cloud storage is correct?",["It always includes free backup","Legal location rules never apply","Users cannot encrypt their data","Most services do not include free backup"],3,"Backup is usually not included.","Service Models","h"],
+["Which statement is correct?",["E-business is only buying and selling","E-commerce includes every business activity","E-business covers any online business activity","They never use networks"],2,"E-commerce is the transaction part.","E-Business","h"],
+["Contacting customers through several channels is __________.",["omnichannel","outsourcing","resource pooling","crowdsourcing"],0,"Stores, ads, email, and calls.","E-Business","s"],
+["A statement of how a company's products are better than the competition's is the __________.",["PCI DSS","unique selling proposition","CRM","wake word"],1,"Written \"UPS\" on the slide.","E-Business","e"],
+["Selling through eBay between two individuals is __________.",["B2B","B2C","CRM","C2C"],3,"Consumer to consumer.","E-Business","s"],
+["Which is an example of B2B?",["A student buys shoes online","A person sells a used phone to a neighbor","A warehousing company serves a manufacturer","A family streams a film"],2,"Both parties are businesses.","E-Business","e"],
+["A virtual meeting place for buyers and sellers is an __________.",["online marketplace","online storefront","intranet","extranet"],0,"A storefront belongs to one retailer.","E-Business","h"],
+["Track shipments into and out of a warehouse is the job of __________.",["web developers","shipping and receiving clerks","market analysts","customer service representatives"],1,"Listed job duty.","E-Business","e"],
+["In the 3Cs of e-commerce, \"Context\" means __________.",["relevant material","customer relationships","card encryption","adapting to customer preferences"],3,"Content, Community, Context.","E-Business","s"],
+["PCI DSS was developed by __________.",["cloud providers","governments only","major credit card companies","online marketplaces"],2,"It protects card data.","E-Business","h"],
+["Which helps build trust in e-commerce?",["Offering flexible return policies","Hiding shipping costs","Limiting service hours","Removing license badges"],0,"Listed trust factor.","E-Business","e"],
+["Adding digital information to an image of a real place is __________.",["virtual reality","augmented reality","robotics","NLP"],1,"VR simulates the whole environment.","AI & VR","s"],
+["Robots are especially useful when a task is __________.",["creative and personal","always inexpensive","legal or political","dangerous or impractical for humans"],3,"Such as hazardous cleanup.","AI & VR","e"],
+["Computers interpreting spoken words or commands is __________.",["RPA","ANN","NLP","AR"],2,"Natural language processing.","AI & VR","s"],
+["Software that automatically inputs or transfers data is __________.",["RPA","NLP","CRM","VR"],0,"Robotic process automation.","AI & VR","h"],
+["The collection of data input into an AI system is a __________.",["prompt","dataset","dashboard","neural node"],1,"The system learns from it.","AI & VR","e"],
+["Which applies multiple layers of deep learning?",["Chatbot","Router","Index","Artificial neural network"],3,"ANN.","AI & VR","e"],
+["In the AI figure, facial and handwriting recognition belong to __________.",["Actions","Processing","Perceptions","Interactions"],2,"Processing is machine learning and data mining.","AI & VR","h"],
+["Which belongs to \"Processing\"?",["Data mining","Speech generation","Robotic automation","Facial recognition"],0,"With machine learning.","AI & VR","h"],
+["A word such as \"Alexa\" that starts recording is a __________.",["prompt","wake word","network key","keystroke"],1,"It alerts the app.","AI & VR","s"],
+["AI text generators \"hallucinate\", which means they __________.",["refuse requests","create only images","delete files","produce false facts"],3,"Users must verify.","AI & VR","e"],
+["AI text generators work mainly by __________.",["checking every fact online","copying one website","predicting the next most likely word","asking a human editor"],2,"Based on training text.","AI & VR","h"],
+["Designing and editing a request to get desired results is __________.",["prompt engineering","data validation","robotics","filtering"],0,"Definition.","AI & VR","s"],
+["The Turing Test was proposed by Alan Turing in __________.",["1940","1950","1970","1990"],1,"1950.","AI & VR","e"],
+["To pass the test as described, AI must trick the human evaluator for __________.",["one minute","two minutes","one hour","five minutes"],3,"Five minutes.","AI & VR","h"]
+]);
+
+addUnit("u6","Databases",[
+["Databases organize data, make it accessible, and __________.",["delete it","isolate it","keep it safe","compress it"],2,"Three stated roles.","Spreadsheets","e"],
+["In a data table, each column is a __________.",["field","record","key value","query"],0,"Rows are records.","Spreadsheets","s"],
+["Each row in a table is a __________.",["field","record","index","relationship"],1,"One record per row.","Spreadsheets","s"],
+["Which is true of spreadsheets compared with databases?",["They handle more data","They recognize all relationships","They are harder to set up","They are unaware of significant relationships between worksheets"],3,"Information is generally isolated.","Spreadsheets","h"],
+["Which is NOT a database advantage?",["Data validation","No need for training","Data sharing","Efficient updates"],1,"Databases require special training.","Spreadsheets","e"],
+["A change to a database is called a __________.",["query","filter","transaction","backup"],2,"Definition.","ACID","s"],
+["During a transaction the database is locked to __________.",["prevent conflicting changes","delete old records","speed up sorting","create an index"],0,"Avoids simultaneous conflicts.","ACID","e"],
+["A money transfer fails halfway, so everything returns to its previous state. This is __________.",["durability","atomicity","isolation","availability"],1,"All or nothing.","ACID","h"],
+["Completed transactions survive a system failure. This is __________.",["atomicity","consistency","isolation","durability"],3,"Durable.","ACID","h"],
+["Each transaction being handled independently is __________.",["Atomic","Consistent","Isolated","Durable"],2,"Isolated.","ACID","e"],
+["No transaction can break the database's design integrity. This is __________.",["Consistent","Atomic","Isolated","Durable"],0,"Consistent.","ACID","e"],
+["Which is a nonrelational database?",["MySQL","MongoDB","PostgreSQL","MariaDB"],1,"The others are relational.","NoSQL","s"],
+["BASE databases prioritize __________ over strict consistency.",["validation and keys","normalization and forms","security and privacy","availability and scalability"],3,"Suited to distributed systems.","NoSQL","e"],
+["A host that has not yet received an update returns old data. This reflects __________.",["Atomic","Consistent","Soft State","Isolated"],2,"Soft state allows outdated data.","NoSQL","h"],
+["If one host fails and others still have the data, the system is __________.",["Basically Available","Eventually Consistent","Isolated","Atomic"],0,"Basically Available.","NoSQL","s"],
+["A database that stores each record as pairs is a __________ database.",["relational","key-value","spreadsheet","junction"],1,"A type of NoSQL.","NoSQL","e"],
+["A service where the customer does not manage the host is __________.",["on-premises","peer-to-peer","front-end","serverless"],3,"Definition.","Cloud DB","e"],
+["The delay between a request and its response is __________.",["bandwidth","scalability","latency","throughput"],2,"Latency.","Cloud DB","s"],
+["The ability of a resource to grow as demand increases is __________.",["scalability","durability","integrity","latency"],0,"Scalability.","Cloud DB","s"],
+["Copies of a database used only to retrieve information are __________.",["backups","read replicas","junction tables","data lakes"],1,"They reduce latency.","Cloud DB","h"],
+["When using AWS as in the unit's figure, the customer manages __________.",["physical servers","the virtual machine host","data center hardware","data input, output, and storage space"],3,"AWS manages the VM and servers.","Cloud DB","h"],
+["Software used to create databases and manipulate data is a __________.",["CRM","BI","DBMS","DBA"],2,"Database management system.","DBMS","s"],
+["Amazon's Aurora is given as an example of __________.",["DBaaS","a spreadsheet","a front-end","an input mask"],0,"It runs on the provider's servers.","DBMS","e"],
+["Which statement about fields is correct?",["Two fields may share a name","No two fields can have the same name","Fields have no data types","Fields are rows"],1,"Names must be unique in a table.","DBMS","e"],
+["Which should be done first when designing a table?",["Sort the records","Create a report","Build a dashboard","Decide what information it will hold"],3,"Fields come afterwards.","DBMS","h"],
+["A visual guide for data entry, such as a four-digit year, is an __________.",["index","filter","input mask","junction"],2,"A field property.","DBMS","s"],
+["Allowing only ages from 18 to 60 is a __________ check.",["range","presence","uniqueness","format"],0,"It limits values to a range.","DBMS","h"],
+["Requiring that a field not be left empty is a __________ check.",["uniqueness","presence","range","data type"],1,"Presence validation.","DBMS","h"],
+["The field that uniquely identifies each record is the __________.",["foreign key","index mask","common value","primary key"],3,"Unique per record.","Keys","s"],
+["A primary key from one table included in another is a __________.",["second primary key","index","foreign key","record"],2,"It forms the relationship.","Keys","s"],
+["An index mainly __________.",["speeds up searching and sorting","encrypts data","backs up records","validates input"],0,"A pre-sorted list.","Keys","e"],
+["Which statement about indexes is correct?",["Only primary keys can be indexed","An index may use a field or combination of fields","An index deletes duplicates","An index hides records"],1,"Other fields can be indexed too.","Keys","h"],
+["Students take many courses and courses have many students. What is needed?",["A one-to-one link","An input mask","A read replica","A junction table"],3,"It splits many-to-many into two one-to-many links.","Keys","h"],
+["One instructor teaches several courses, each by that instructor only. This is __________.",["one-to-one","many-to-many","one-to-many","no relationship"],2,"One side and many side.","Keys","e"],
+["The symbol ∞ represents __________.",["the \"many\" side","the \"one\" side","a primary key","an empty field"],0,"\"1\" marks the one side.","Keys","e"],
+["Temporarily hiding some records is __________.",["sorting","filtering","deleting","indexing"],1,"Records remain stored.","SQL","s"],
+["Arranging values from Z to A is __________ order.",["ascending","filtered","indexed","descending"],3,"Highest to lowest.","SQL","e"],
+["Extracting data based on criteria is done by a __________.",["form","lock","query","mask"],2,"Definition.","SQL","e"],
+["Which SQL operation pulls information?",["SELECT","DELETE","UPDATE","REMOVE"],0,"SELECT retrieves.","SQL","s"],
+["Which operation changes existing records?",["SELECT","UPDATE","WHERE","DELETE"],1,"UPDATE modifies.","SQL","h"],
+["Which restricts results to records meeting a condition?",["UPDATE","DELETE","SORT","WHERE"],3,"WHERE applies the condition.","SQL","h"],
+["The user-friendly interface that limits user tasks is the __________.",["back-end","server","front-end","warehouse"],2,"It preserves integrity.","Security","s"],
+["Who works with the back-end components?",["Database administrator","Website visitor","Hand packer","Threat actor"],0,"The DBA.","Security","e"],
+["Giving users only the access needed for their jobs is __________.",["encryption","least privilege","availability","authentication"],1,"PoLP.","Security","s"],
+["An attacker changes student grades without permission. Which CIA element is violated?",["Confidentiality","Availability","Durability","Integrity"],3,"Unauthorized changes.","Security","h"],
+["An unauthorized person only reads salary records. Which is violated?",["Integrity","Availability","Confidentiality","Atomicity"],2,"Unauthorized access.","Security","h"],
+["A DoS attack stops staff from reaching the database. Which CIA element is violated?",["Confidentiality","Integrity","Availability","Atomicity"],2,"A DoS attack prevents legitimate access — Availability is violated.","Security","h"]
+]);
+
+/* ================= APP ================= */
+const S={up:{},ep:null,theme:"light"};
+const KEY="itqb_ghaith_full";
+const PENDING={};
+let examTimer=null,CURRENT="home",CURRENT_UNIT=null;
+
+function load(){try{const r=localStorage.getItem(KEY);if(r)Object.assign(S,JSON.parse(r))}catch(e){}document.documentElement.setAttribute("data-theme",S.theme||"light")}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function bType(t){return t==="o"?"original":t==="s"?"similar":t==="e"?"expected":t==="h"?"harder":"category"}
+function bLabel(t){return t==="o"?"Original Doctor Question":t==="s"?"Similar to Doctor":t==="e"?"Expected Question":t==="h"?"Harder Question":"General"}
+function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",S.theme);document.getElementById("ti").textContent=S.theme==="dark"?"☀️":"🌙";save()}
+function go(v,u){CURRENT=v;CURRENT_UNIT=u||null;stopExamTimer();document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("on"));const nb=document.getElementById("nb-"+v);if(nb)nb.classList.add("on");render()}
+function render(){const app=document.getElementById("app");if(CURRENT==="home")renderHome(app);else if(CURRENT==="unit")renderUnit(app,CURRENT_UNIT);else if(CURRENT==="exam")renderExam(app);else if(CURRENT==="about")renderAbout(app)}
+
+function renderHome(app){
+  let ta=0,tc=0;Object.values(S.up).forEach(u=>{if(u.answered)Object.values(u.answered).forEach(a=>{ta++;if(a.correct)tc++})});
+  let tq=0;U.forEach(u=>tq+=u.q.length);
+  const pct=tq?Math.round(tc/tq*100):0;
+  const cards=U.map(u=>{
+    const tot=u.q.length;const up=S.up[u.id]||{answered:{}};
+    const ans=Object.keys(up.answered||{}).length;const pu=tot?Math.round(ans/tot*100):0;
+    return `<div class="ucard" onclick="go('unit','${u.id}')">
+      <div class="uhead"><span class="unum">UNIT ${u.id.slice(1)}</span><span class="ucnt">${tot} questions</span></div>
+      <div class="utit">${esc(u.title)}</div>
+      <div class="ubar"><i style="width:${pu}%"></i></div>
+      <div style="font-size:.8rem;color:var(--mt)">${ans}/${tot} answered</div>
+    </div>`;
+  }).join("");
+  app.innerHTML=`<section class="hero">
+    <h1>بنك أسئلة تكنولوجيا المعلومات</h1>
+    <p>مرحباً بك. اختر وحدة لتدريب سؤالاً بسؤال، أو ابدأ الامتحان الشامل. جميع النتائج تُحفظ محلياً على جهازك.</p>
+    <div class="badges"><span class="badge">${U.length} وحدات</span><span class="badge">${tq} سؤالاً</span><span class="badge">حفظ تلقائي</span></div>
+  </section>
+  <h2 class="stitle">إحصائياتك</h2>
+  <div class="sgrid">
+    <div class="scard"><div class="sval">${ta}</div><div class="slbl">أسئلة محلولة</div></div>
+    <div class="scard"><div class="sval">${tc}</div><div class="slbl">إجابات صحيحة</div></div>
+    <div class="scard"><div class="sval">${ta-tc}</div><div class="slbl">إجابات خاطئة</div></div>
+    <div class="scard"><div class="sval">${pct}%</div><div class="slbl">نسبة الإنجاز</div></div>
+  </div>
+  <h2 class="stitle">الوحدات الدراسية</h2>
+  <div class="ugrid">${cards}</div>
+  <h2 class="stitle">الامتحان الشامل</h2>
+  <div class="ecard"><div><h3>امتحان شامل لجميع الوحدات</h3><p>40 سؤالاً عشوائياً من كل الوحدات، مع مؤقت ومراجعة كاملة بعد التسليم.</p></div>
+  <button class="btn bp" onclick="go('exam')">ابدأ الامتحان →</button></div>
+  <div class="acts"><button class="btn bd2" onclick="resetAll()">إعادة تعيين التقدم</button></div>`;
+}
+function resetAll(){if(confirm("هل أنت متأكد من مسح جميع تقدمك؟")){S.up={};S.ep=null;save();renderHome(document.getElementById("app"))}}
+
+function renderUnit(app,uid){
+  const unit=U.find(u=>u.id===uid);if(!unit){go("home");return}
+  if(!S.up[uid])S.up[uid]={answered:{},idx:0};
+  const up=S.up[uid],qs=unit.q;
+  if(Object.keys(up.answered).length>=qs.length)up.idx=qs.length;
+  else if(up.idx>=qs.length)up.idx=0;
+  save();
+  if(up.idx>=qs.length){showSummary(app,unit,up);return}
+  drawQuestion(app,unit,up);
+}
+
+function drawQuestion(app,unit,up){
+  const qs=unit.q,idx=up.idx,q=qs[idx],ans=up.answered[idx];
+  const key=unit.id+":"+idx;
+  const isAns=!!ans,o=q[1],c=q[2],L=["A","B","C","D"];
+  const sel=ans?ans.selected:(PENDING[key]!==undefined?PENDING[key]:null);
+  const optHtml=L.map((l,i)=>{
+    let cls="opt";
+    if(isAns){cls+=" dis";if(i===c)cls+=" cor";else if(ans.selected===i)cls+=" wr"}
+    else if(sel===i)cls+=" sel";
+    return `<button class="${cls}" data-i="${i}" ${isAns?"disabled":""}><span class="l">${l}</span><span>${esc(o[i])}</span></button>`;
+  }).join("");
+  let fb="";
+  if(isAns)fb=`<div class="fb ${ans.correct?"cor":"wr"}"><div class="fbt">${ans.correct?"✓ Correct":"✗ Incorrect"}</div>
+    <p><strong>Correct answer:</strong> ${L[c]}. ${esc(o[c])}</p>
+    <p style="margin-top:.5rem"><strong>Explanation:</strong> ${esc(q[3])}</p></div>`;
+  const isLast=idx===qs.length-1;
+  const action=isAns?(isLast?`<button class="btn bok" id="finU">إنهاء الوحدة →</button>`:`<button class="btn bp" id="nextQ">السؤال التالي →</button>`):`<button class="btn bp" id="submitAns" ${sel===null?"disabled":""}>تأكيد الإجابة</button>`;
+  const pct=Math.round(Object.keys(up.answered).length/qs.length*100);
+  app.innerHTML=`<div class="uheader"><div><h2>UNIT ${unit.id.slice(1)}: ${esc(unit.title)}</h2><div style="color:var(--mt);font-size:.9rem">${qs.length} سؤالاً</div></div>
+    <button class="btn bs" onclick="go('home')">← الرئيسية</button></div>
+    <div class="pwrap"><div class="ptop"><span>السؤال ${idx+1} من ${qs.length}</span><span>${pct}% مكتمل</span></div>
+    <div class="pbar"><i style="width:${pct}%"></i></div></div>
+    <div class="qcard">
+      <div class="qmeta"><span class="qb ${bType(q[5])}">${bLabel(q[5])}</span><span class="qb c">${esc(q[4])}</span></div>
+      <div class="qtext">${esc(q[0])}</div>
+      <div class="opts">${optHtml}</div>${fb}
+      <div class="acts">${action}</div>
+    </div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    if(b.classList.contains("dis"))return;
+    PENDING[key]=parseInt(b.dataset.i);drawQuestion(app,unit,up);
+  }));
+  const sb=document.getElementById("submitAns");
+  if(sb)sb.addEventListener("click",()=>{
+    if(PENDING[key]===undefined)return;
+    const i=PENDING[key];
+    up.answered[idx]={selected:i,correct:i===c};delete PENDING[key];save();drawQuestion(app,unit,up);
+  });
+  const nb=document.getElementById("nextQ");if(nb)nb.addEventListener("click",()=>{up.idx++;save();drawQuestion(app,unit,up)});
+  const fb2=document.getElementById("finU");if(fb2)fb2.addEventListener("click",()=>{up.idx=qs.length;save();showSummary(app,unit,up)});
+}
+
+function showSummary(app,unit,up){
+  const qs=unit.q,ans=Object.values(up.answered),cor=ans.filter(a=>a.correct).length,pct=Math.round(cor/qs.length*100);
+  app.innerHTML=`<div class="uheader"><h2>UNIT ${unit.id.slice(1)}: ${esc(unit.title)} — مكتملة</h2>
+    <button class="btn bs" onclick="go('home')">← الرئيسية</button></div>
+    <div class="rcard"><div class="rscore ${pct>=60?"p":"f"}">${pct}%</div>
+    <div class="rlbl">${cor} صحيحة من ${qs.length}</div>
+    <div class="rstats"><div class="rstat"><div class="v">${cor}</div><div class="l">صحيحة</div></div>
+    <div class="rstat"><div class="v">${qs.length-cor}</div><div class="l">خاطئة</div></div>
+    <div class="rstat"><div class="v">${qs.length}</div><div class="l">المجموع</div></div></div>
+    <div class="acts" style="justify-content:center">
+      <button class="btn bp" id="restart">إعادة الوحدة</button>
+      <button class="btn bs" onclick="go('home')">الرئيسية</button>
+    </div></div>`;
+  document.getElementById("restart").addEventListener("click",()=>{up.answered={};up.idx=0;save();drawQuestion(app,unit,up)});
+}
+
+function renderExam(app){
+  if(S.ep&&S.ep.idx<S.ep.qs.length){drawExamQ(app);return}
+  app.innerHTML=`<div class="eintro"><h2>الامتحان الشامل</h2>
+    <p>40 سؤالاً عشوائياً من جميع الوحدات. لن تظهر الإجابات أو التفسيرات أثناء الامتحان. يوجد مؤقت 45 دقيقة.</p>
+    <div class="acts" style="justify-content:center">
+      <button class="btn bp" id="startE">ابدأ الامتحان</button>
+      <button class="btn bs" onclick="go('home')">إلغاء</button>
+    </div></div>`;
+  document.getElementById("startE").addEventListener("click",()=>{
+    const all=[];U.forEach(u=>u.q.forEach((q,i)=>all.push({uid:u.id,qi:i})));
+    let picked=[];
+    U.forEach(u=>{if(u.q.length)picked.push({uid:u.id,qi:Math.floor(Math.random()*u.q.length)})});
+    const rest=all.filter(r=>!picked.some(p=>p.uid===r.uid&&p.qi===r.qi));
+    rest.sort(()=>Math.random()-.5);
+    for(const r of rest){if(picked.length>=40)break;picked.push(r)}
+    picked.sort(()=>Math.random()-.5);
+    S.ep={qs:picked,ans:{},idx:0,end:Date.now()+45*60*1000};save();drawExamQ(app);
+  });
+}
+
+function getQ(ref){const u=U.find(x=>x.id===ref.uid);return u?u.q[ref.qi]:null}
+
+function drawExamQ(app){
+  const ep=S.ep;if(!ep){go("exam");return}
+  if(ep.idx>=ep.qs.length){finishExam(app);return}
+  const ref=ep.qs[ep.idx],q=getQ(ref),sel=ep.ans[ep.idx],o=q[1],L=["A","B","C","D"];
+  const optHtml=L.map((l,i)=>{
+    const cls="opt"+(sel===i?" sel":"");
+    return `<button class="${cls}" data-i="${i}"><span class="l">${l}</span><span>${esc(o[i])}</span></button>`;
+  }).join("");
+  const isLast=ep.idx===ep.qs.length-1;
+  const pct=Math.round(Object.keys(ep.ans).length/ep.qs.length*100);
+  app.innerHTML=`<div class="uheader"><h2>الامتحان الشامل</h2>
+    <div><span class="badge" style="background:var(--ps);color:var(--p);border-color:var(--bd)" id="timer">45:00</span>
+    <button class="btn bs" onclick="exitExam()">خروج</button></div></div>
+    <div class="pwrap"><div class="ptop"><span>السؤال ${ep.idx+1} من ${ep.qs.length}</span><span>${pct}%</span></div>
+    <div class="pbar"><i style="width:${pct}%"></i></div></div>
+    <div class="qcard">
+      <div class="qmeta"><span class="qb c">${esc(ref.uid.toUpperCase())}</span><span class="qb c">${esc(q[4])}</span></div>
+      <div class="qtext">${esc(q[0])}</div>
+      <div class="opts">${optHtml}</div>
+      <div class="acts">
+        <button class="btn bs" id="prevE" ${ep.idx===0?"disabled":""}>السابق</button>
+        ${isLast?`<button class="btn bok" id="submitE">تسليم الامتحان</button>`:`<button class="btn bp" id="nextE">التالي →</button>`}
+      </div>
+    </div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{ep.ans[ep.idx]=parseInt(b.dataset.i);save();drawExamQ(app)}));
+  const nb=document.getElementById("nextE");if(nb)nb.addEventListener("click",()=>{ep.idx++;save();drawExamQ(app)});
+  const pb=document.getElementById("prevE");if(pb)pb.addEventListener("click",()=>{if(ep.idx>0){ep.idx--;save();drawExamQ(app)}});
+  const sb=document.getElementById("submitE");if(sb)sb.addEventListener("click",()=>{
+    const un=ep.qs.length-Object.keys(ep.ans).length;
+    if(un>0&&!confirm(`لديك ${un} سؤالاً بدون إجابة. هل تريد التسليم؟`))return;
+    finishExam(app);
+  });
+  startExamTimer(app);
+}
+function startExamTimer(app){
+  stopExamTimer();
+  examTimer=setInterval(()=>{
+    const ep=S.ep;if(!ep){stopExamTimer();return}
+    const left=Math.max(0,ep.end-Date.now());
+    const m=String(Math.floor(left/60000)).padStart(2,"0"),s=String(Math.floor((left%60000)/1000)).padStart(2,"0");
+    const el=document.getElementById("timer");if(el)el.textContent=m+":"+s;
+    if(left<=0){stopExamTimer();finishExam(app)}
+  },1000);
+}
+function stopExamTimer(){if(examTimer){clearInterval(examTimer);examTimer=null}}
+function exitExam(){if(confirm("هل تريد الخروج من الامتحان؟")){stopExamTimer();S.ep=null;save();go("home")}}
+
+function finishExam(app){
+  stopExamTimer();
+  const ep=S.ep;if(!ep){go("exam");return}
+  let cor=0,wr=0,un=0;
+  const rev=ep.qs.map((ref,i)=>{
+    const q=getQ(ref),ua=ep.ans[i],c=q[2];let st="wr";
+    if(ua===undefined||ua===null){un++;st="un"}else if(ua===c){cor++;st="cor"}else wr++;
+    return {q,ua,st};
+  });
+  const tot=ep.qs.length,pct=Math.round(cor/tot*100),L=["A","B","C","D"];
+  const revHtml=rev.map((r,i)=>{
+    const cls=r.st==="cor"?"cor":"wr";
+    const ua=r.ua!==undefined&&r.ua!==null?`${L[r.ua]}. ${esc(r.q[1][r.ua])}`:"Not answered";
+    const c=r.q[2];
+    return `<div class="ritem ${cls}">
+      <div class="rq">${i+1}. ${esc(r.q[0])}</div>
+      <div class="ra"><span class="l">Your answer:</span> <span class="${r.st==="cor"?"cor":"wr"}">${ua}</span></div>
+      <div class="ra cor"><span class="l">Correct answer:</span> ${L[c]}. ${esc(r.q[1][c])}</div>
+      <div class="re"><strong>Explanation:</strong> ${esc(r.q[3])}</div>
+    </div>`;
+  }).join("");
+  S.ep=null;save();
+  app.innerHTML=`<div class="rcard">
+    <div class="rscore ${pct>=60?"p":"f"}">${pct}%</div>
+    <div class="rlbl">${cor} صحيحة من ${tot}</div>
+    <div class="rstats">
+      <div class="rstat"><div class="v">${cor}</div><div class="l">صحيحة</div></div>
+      <div class="rstat"><div class="v">${wr}</div><div class="l">خاطئة</div></div>
+      <div class="rstat"><div class="v">${un}</div><div class="l">بدون إجابة</div></div>
+      <div class="rstat"><div class="v">${tot}</div><div class="l">المجموع</div></div>
+    </div>
+    <div class="acts" style="justify-content:center">
+      <button class="btn bp" onclick="go('exam')">إعادة الامتحان</button>
+      <button class="btn bs" onclick="go('home')">الرئيسية</button>
+    </div>
+  </div>
+  <h2 class="stitle" style="margin-top:2rem">مراجعة الإجابات</h2>
+  <div class="rlist">${revHtml}</div>`;
+}
+
+function renderAbout(app){
+  app.innerHTML=`<div class="acard">
+    <h2>حول المشروع</h2>
+    <p>منصة تدريب وامتحانات تفاعلية لمادة تكنولوجيا المعلومات. تحتوي على جميع الوحدات والأسئلة الحقيقية مع تصحيح فوري وحفظ للتقدم.</p>
+    <div class="aown">
+      <div class="aav">GW</div>
+      <div class="aow">
+        <div class="n">Ghaith Waseem Zomat</div>
+        <div class="r">Project Owner & Developer</div>
+        <div class="r">غيث وسيم زومط</div>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;font-size:.9rem;color:var(--mt)">
+      Developed by Ghaith Waseem Zomat<br>
+      © 2026 Ghaith Waseem Zomat. All Rights Reserved.
+    </p>
+  </div>`;
+}
+
+load();
+document.getElementById("ti").textContent=S.theme==="dark"?"☀️":"🌙";
+render();
+</script>
+</body>
+</html>
